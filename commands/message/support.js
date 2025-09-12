@@ -26,7 +26,7 @@ module.exports = {
                 .setDescription(
                     'Need help or have questions? Join our official support server:\n' +
                     '[Support Server](https://discord.gg/FAm25zRFne)\n\n' +
-                    'For direct inquiries, contact: **YUSUFLIX**\n\n' +
+                    'For direct inquiries, contact: **YUSUFLIX**\n\n'
                 )
                 .setTimestamp()
                 .setFooter({ text: 'HOROZ RADYO • Developed by YUSUFLIX' });
@@ -38,4 +38,5 @@ module.exports = {
         }
     }
 };
+
 
