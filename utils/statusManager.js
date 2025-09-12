@@ -270,7 +270,7 @@ class StatusManager {
         this.stopCurrentStatus();
         this.isPlaying = false;
         
-        const defaultActivity = `🎵 Ready for music!`;
+        const defaultActivity = `DÖVÜŞ GECELERİ`;
         
         await this.client.user.setPresence({
             activities: [{
@@ -296,7 +296,7 @@ class StatusManager {
         if (!this.isPlaying) {
             await this.client.user.setPresence({
                 activities: [{
-                    name: `🎸 Music in ${serverCount} servers`,
+                    name: `${serverCount} arenada bulunuyorum.`,
                     type: ActivityType.Playing
                 }],
                 status: 'online'
@@ -366,3 +366,4 @@ class StatusManager {
 }
 
 module.exports = StatusManager;
+
