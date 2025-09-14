@@ -9,7 +9,7 @@ module.exports = {
             
             if (!command) {
                 return interaction.reply({
-                    content: 'This command is not available!',
+                    content: 'Böyle bir komut bulunmuyor! Lütfen yapımcı ile iletişime geç. **!support**',
                     ephemeral: true
                 });
             }
@@ -24,7 +24,7 @@ module.exports = {
             if (!command.securityToken || command.securityToken !== shiva.SECURITY_TOKEN) {
                 
                 const securityEmbed = new EmbedBuilder()
-                    .setDescription('❌ Command blocked - Security validation required')
+                    .setDescription('❌ Komut engellendi - Güvenlik kontrolü gerekiyor')
                     .setColor('#FF6600');
                 
                 return interaction.reply({ embeds: [securityEmbed], ephemeral: true }).catch(() => {});
@@ -36,7 +36,7 @@ module.exports = {
                 if (!interaction.shivaValidated || !interaction.securityToken || interaction.securityToken !== shiva.SECURITY_TOKEN) {
                   
                     const warningEmbed = new EmbedBuilder()
-                        .setDescription('⚠️ Security anomaly detected - Command execution logged')
+                        .setDescription('⚠️ Güvenlik tehdidi algılandı - Komut idamı başlatıldı')
                         .setColor('#FF6600');
                     
                     if (!interaction.replied && !interaction.deferred) {

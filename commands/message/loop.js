@@ -6,7 +6,7 @@ const COMMAND_SECURITY_TOKEN = shiva.SECURITY_TOKEN;
 module.exports = {
     name: 'loop',
     aliases: ['repeat', 'l'],
-    description: 'Set loop mode (off, track, queue)',
+    description: 'Tekrarlama modunu değiştirir (off, track, queue)',
     securityToken: COMMAND_SECURITY_TOKEN,
     
     async execute(message, args, client) {
@@ -28,7 +28,7 @@ module.exports = {
         const validModes = ['off', 'none', 'track', 'song', 'queue', 'all'];
         
         if (!mode || !validModes.includes(mode)) {
-            const embed = new EmbedBuilder().setDescription('❌ Please specify a valid loop mode!\n**Options:** `off`, `track`, `queue`\nExample: `!loop track`');
+            const embed = new EmbedBuilder().setDescription('❌ Lütfen tekrarlama modunuzu seçin!\n**Seçenekler:** `off`, `track`, `queue`\nÖrneğin: `!loop track`');
             return message.reply({ embeds: [embed] })
                 .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
         }
@@ -44,13 +44,13 @@ module.exports = {
             );
 
             if (!conditions.hasActivePlayer) {
-                const embed = new EmbedBuilder().setDescription('❌ No music is currently playing!');
+                const embed = new EmbedBuilder().setDescription('❌ Şuan bir şarkı oynatılmıyor!');
                 return message.reply({ embeds: [embed] })
                     .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
             }
 
             if (!conditions.sameVoiceChannel) {
-                const embed = new EmbedBuilder().setDescription('❌ You need to be in the same voice channel as the bot!');
+                const embed = new EmbedBuilder().setDescription('❌ Bot ile aynı kanalda bulunman gerekiyor!');
                 return message.reply({ embeds: [embed] })
                     .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
             }
@@ -66,13 +66,13 @@ module.exports = {
             const modeEmojis = { none: '➡️', track: '🔂', queue: '🔁' };
             const modeNames = { none: 'Off', track: 'Track', queue: 'Queue' };
 
-            const embed = new EmbedBuilder().setDescription(`${modeEmojis[loopMode]} Loop mode set to: **${modeNames[loopMode]}**`);
+            const embed = new EmbedBuilder().setDescription(`${modeEmojis[loopMode]} Tekrar modu olarak şu seçildi: **${modeNames[loopMode]}**`);
             return message.reply({ embeds: [embed] })
                 .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
 
         } catch (error) {
             console.error('Loop command error:', error);
-            const embed = new EmbedBuilder().setDescription('❌ An error occurred while setting loop mode!');
+            const embed = new EmbedBuilder().setDescription('❌ Bir hata meydana geldi');
             return message.reply({ embeds: [embed] })
                 .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
         }

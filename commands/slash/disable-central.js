@@ -7,7 +7,7 @@ const COMMAND_SECURITY_TOKEN = shiva.SECURITY_TOKEN;
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('disable-central')
-        .setDescription('Disable the central music system')
+        .setDescription('Merkezi müzik sistemini kapatır')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels),
     securityToken: COMMAND_SECURITY_TOKEN,
 
@@ -31,7 +31,7 @@ module.exports = {
             
             if (!serverConfig?.centralSetup?.enabled) {
                 return interaction.editReply({
-                    content: '❌ Central music system is not currently setup!',
+                    content: '❌ Merkezi müzik sistemi kurulmadı!',
                     ephemeral: true
                 });
             }
@@ -51,10 +51,10 @@ module.exports = {
             });
 
             const embed = new EmbedBuilder()
-                .setTitle('✅ Central Music System Disabled')
-                .setDescription('The central music system has been disabled and embed removed.')
+                .setTitle('✅ Başarıyla deaktif edildi!')
+                .setDescription('KULLANMA AMK')
                 .setColor(0xFF6B6B)
-                .setFooter({ text: 'You can re-enable it anytime with /setup-central' });
+                .setFooter({ text: '/setup-central' });
 
             await interaction.editReply({ embeds: [embed] });
 
@@ -62,7 +62,7 @@ module.exports = {
             console.error('Error disabling central system:', error);
             
             await interaction.editReply({
-                content: '❌ An error occurred while disabling the central music system!',
+                content: '❌ Bir hata meydana geldi!',
                 ephemeral: true
             });
         }

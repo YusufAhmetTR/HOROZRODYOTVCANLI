@@ -8,7 +8,7 @@ const COMMAND_SECURITY_TOKEN = shiva.SECURITY_TOKEN;
 module.exports = {
     name: 'help',
     aliases: ['h'],
-    description: 'List all available commands',
+    description: 'Bütün komutları listeler',
     securityToken: COMMAND_SECURITY_TOKEN,
 
     async execute(message, args, client) {
@@ -40,14 +40,14 @@ module.exports = {
                 };
             });
 
-            let description = `**🌐 Bot Stats:** Serving in **${client.guilds.cache.size}** servers.\n\n`;
+            let description = `**🌐 **${client.guilds.cache.size}** sunucuda bulunuyorum. \n\n`;
 
-            description += `**💬 Message Commands [${messageCommands.length}]:**\n`;
+            description += `**💬 Mesaj Komutları [${messageCommands.length}]:**\n`;
             messageCommands.forEach(cmd => {
                 description += `- \`!${cmd.name}\` - ${cmd.description}\n`;
             });
 
-            description += `\n**⚡ Slash Commands [${slashCommands.length}]:**\n`;
+            description += `\n**⚡ Slash Komutları [${slashCommands.length}]:**\n`;
             slashCommands.forEach(cmd => {
                 description += `- \`/${cmd.name}\` - ${cmd.description}\n`;
             });
@@ -57,17 +57,17 @@ module.exports = {
             }
 
             const embed = new EmbedBuilder()
-                .setTitle('📖 Horoz Radyo - Command List')
+                .setTitle('📖 Horoz Radyo - Komutlar')
                 .setColor(0x1DB954)
                 .setDescription(description)
-                .setFooter({ text: 'Developed by YUSUFLIX' })
+                .setFooter({ text: 'Developed by YUSUFLIX | Horoz Radyo' })
                 .setTimestamp();
 
             await message.reply({ embeds: [embed] });
 
         } catch (error) {
             console.error('Help command error:', error);
-            await message.reply('❌ An error occurred while fetching commands.');
+            await message.reply('❌ Bir hata meydana geldi!');
         }
     }
 };

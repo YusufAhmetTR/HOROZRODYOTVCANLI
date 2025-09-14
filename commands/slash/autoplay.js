@@ -7,7 +7,7 @@ const COMMAND_SECURITY_TOKEN = shiva.SECURITY_TOKEN;
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('autoplay')
-        .setDescription('Toggle autoplay mode')
+        .setDescription('Otomatik oynatma modunu aktif eder')
         .addBooleanOption(option =>
             option.setName('enabled')
                 .setDescription('Enable or disable autoplay')
@@ -40,7 +40,7 @@ module.exports = {
 
             const canUse = await checker.canUseMusic(interaction.guild.id, interaction.user.id);
             if (!canUse) {
-                const embed = new EmbedBuilder().setDescription('❌ You need DJ permissions to change autoplay settings!');
+                const embed = new EmbedBuilder().setDescription('❌ Otomatik oynatma ayarlarını değiştirmek için DJ yetkilerine sahip olman gerekiyor!');
                 return interaction.editReply({ embeds: [embed] })
                     .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
             }
@@ -56,13 +56,13 @@ module.exports = {
                 player.setAutoplay = enabled;
             }
 
-            const embed = new EmbedBuilder().setDescription(`🎲 Autoplay **${enabled ? 'enabled' : 'disabled'}**`);
+            const embed = new EmbedBuilder().setDescription(`🎲 Otomatik oynatma **${enabled ? 'aktif' : 'deaktif'}**`);
             return interaction.editReply({ embeds: [embed] })
                 .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
 
         } catch (error) {
             console.error('Autoplay command error:', error);
-            const embed = new EmbedBuilder().setDescription('❌ An error occurred while toggling autoplay!');
+            const embed = new EmbedBuilder().setDescription('❌ Bir hata meydana geldi!');
             return interaction.editReply({ embeds: [embed] })
                 .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
         }

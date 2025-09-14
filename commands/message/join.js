@@ -6,7 +6,7 @@ const COMMAND_SECURITY_TOKEN = shiva.SECURITY_TOKEN;
 module.exports = {
     name: 'join',
     aliases: ['connect', 'summon'],
-    description: 'Join your voice channel',
+    description: 'Bot kanalına katılır',
     securityToken: COMMAND_SECURITY_TOKEN,
     
     async execute(message, args, client) {
@@ -35,19 +35,19 @@ module.exports = {
             );
 
             if (!conditions.userInVoice) {
-                const embed = new EmbedBuilder().setDescription('❌ You need to be in a voice channel!');
+                const embed = new EmbedBuilder().setDescription('❌ Bir sesli kanalda bulunman gerekiyor!');
                 return message.reply({ embeds: [embed] })
                     .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
             }
 
             if (!conditions.canJoinVoice) {
-                const embed = new EmbedBuilder().setDescription('❌ I don\'t have permission to join your voice channel!');
+                const embed = new EmbedBuilder().setDescription('❌ Bu kanala katılmak için gerekli izine sahip değilim.');
                 return message.reply({ embeds: [embed] })
                     .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
             }
 
             if (conditions.hasActivePlayer && conditions.sameVoiceChannel) {
-                const embed = new EmbedBuilder().setDescription('✅ I\'m already in your voice channel!');
+                const embed = new EmbedBuilder().setDescription('✅ Zaten bulunduğun kanaldayım.');
                 return message.reply({ embeds: [embed] })
                     .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
             }
@@ -61,13 +61,13 @@ module.exports = {
                 message.channel.id
             );
 
-            const embed = new EmbedBuilder().setDescription(`✅ Joined **${message.member.voice.channel.name}**!`);
+            const embed = new EmbedBuilder().setDescription(`✅ **${message.member.voice.channel.name}** kanalına katıldım!`);
             return message.reply({ embeds: [embed] })
                 .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
 
         } catch (error) {
             console.error('Join command error:', error);
-            const embed = new EmbedBuilder().setDescription('❌ An error occurred while joining voice channel!');
+            const embed = new EmbedBuilder().setDescription('❌ Bir hata meydana geldi!');
             return message.reply({ embeds: [embed] })
                 .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
         }

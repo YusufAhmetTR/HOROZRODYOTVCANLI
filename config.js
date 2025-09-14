@@ -45,7 +45,7 @@ class EnterpriseConfigurationManager {
                 ownerIds: ["452027138233597952"],      // 👈 ADD YOUR DISCORD ID HERE
                 embedColor: 0x00AE86,               // 👈 Bot embed color (hex)
                 supportServer: "https://discord.gg/FAm25zRFne",    // 👈 Your support server link
-                defaultStatus: "DÖVÜŞLERİ KAÇIRMAYIN!"         // 👈 Bot status message
+                defaultStatus: "HOROZ RADYO"         // 👈 Bot status message
             },
             
             features: this.constructAdvancedFeatureConfiguration()
@@ -55,8 +55,8 @@ class EnterpriseConfigurationManager {
     constructAdvancedFeatureConfiguration() {
         return {
             autoplay: true,           // 👈 Auto-play related songs when queue ends
-            centralSystem: true,      // 👈 Enable central music control system
-            autoVcCreation: true,     // 👈 🔥 PREMIUM: Auto voice channel creation
+            centralSystem: false,      // 👈 Enable central music control system
+            autoVcCreation: false,     // 👈 🔥 PREMIUM: Auto voice channel creation
             updateStatus: true,       // 👈 Update bot status with current song  
             autoDeaf: true,           // 👈 Auto-deafen bot in voice channels
             autoMute: false,          // 👈 Auto-mute bot in voice channels

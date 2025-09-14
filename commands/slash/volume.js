@@ -6,7 +6,7 @@ const COMMAND_SECURITY_TOKEN = shiva.SECURITY_TOKEN;
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('volume')
-        .setDescription('Set the music volume')
+        .setDescription('Şarkının sesini ayarlar')
         .addIntegerOption(option =>
             option.setName('level')
                 .setDescription('Volume level (1-100)')
@@ -40,13 +40,13 @@ module.exports = {
             );
 
             if (!conditions.hasActivePlayer) {
-                const embed = new EmbedBuilder().setDescription('❌ No music is currently playing!');
+                const embed = new EmbedBuilder().setDescription('❌ Oynatılan bir şarkı bulunmuyor!');
                 return interaction.editReply({ embeds: [embed] })
                     .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
             }
 
             if (!conditions.sameVoiceChannel) {
-                const embed = new EmbedBuilder().setDescription('❌ You need to be in the same voice channel as the bot!');
+                const embed = new EmbedBuilder().setDescription('❌ Bot ile aynı kanalda bulunman gerekiyor!');
                 return interaction.editReply({ embeds: [embed] })
                     .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
             }
@@ -55,13 +55,13 @@ module.exports = {
             const player = conditions.player;
             player.setVolume(volume);
 
-            const embed = new EmbedBuilder().setDescription(`🔊 Volume set to **${volume}%**`);
+            const embed = new EmbedBuilder().setDescription(`🔊 Ses **${volume}%** ayarlandı`);
             return interaction.editReply({ embeds: [embed] })
                 .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
 
         } catch (error) {
             console.error('Volume command error:', error);
-            const embed = new EmbedBuilder().setDescription('❌ An error occurred while setting volume!');
+            const embed = new EmbedBuilder().setDescription('❌ Bir hata meydana geldi!');
             return interaction.editReply({ embeds: [embed] })
                 .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
         }

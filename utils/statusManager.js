@@ -33,7 +33,7 @@ class StatusManager {
         this.stopCurrentStatus();
         this.isPlaying = true;
         
-        const activity = `🎵 ${trackTitle}`;
+        const activity = `${trackTitle} adlı şarkıyı`;
      
         await this.client.user.setPresence({
             activities: [{
@@ -89,7 +89,7 @@ class StatusManager {
                 return;
             }
 
-            const statusText = `🎵 ${trackTitle}`;
+            const statusText = `${trackTitle} adlı şarkı çalıyor.`;
 
         
             let success = await this.createVoiceStatusAPI(voiceChannel.id, statusText);
@@ -270,7 +270,7 @@ class StatusManager {
         this.stopCurrentStatus();
         this.isPlaying = false;
         
-        const defaultActivity = `DÖVÜŞ GECELERİ`;
+        const defaultActivity = `Aktif dövüşleri`;
         
         await this.client.user.setPresence({
             activities: [{
@@ -296,7 +296,7 @@ class StatusManager {
         if (!this.isPlaying) {
             await this.client.user.setPresence({
                 activities: [{
-                    name: `${serverCount} arenada bulunuyorum.`,
+                    name: `${serverCount} arenada`,
                     type: ActivityType.Playing
                 }],
                 status: 'online'
