@@ -6,7 +6,7 @@ const COMMAND_SECURITY_TOKEN = shiva.SECURITY_TOKEN;
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('shuffle')
-        .setDescription('Shuffle the queue'),
+        .setDescription('Sırayı karıştırır'),
     securityToken: COMMAND_SECURITY_TOKEN,
 
     async execute(interaction, client) {
@@ -33,13 +33,13 @@ module.exports = {
             );
 
             if (!conditions.hasActivePlayer || conditions.queueLength === 0) {
-                const embed = new EmbedBuilder().setDescription('❌ Queue is empty, nothing to shuffle!');
+                const embed = new EmbedBuilder().setDescription('❌ Sıra boş, karıştırılacak şarkı yok!');
                 return interaction.editReply({ embeds: [embed] })
                     .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
             }
 
             if (!conditions.sameVoiceChannel) {
-                const embed = new EmbedBuilder().setDescription('❌ You need to be in the same voice channel as the bot!');
+                const embed = new EmbedBuilder().setDescription('❌ Bot ile aynı kanalda bulunman gerekiyor!');
                 return interaction.editReply({ embeds: [embed] })
                     .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
             }
@@ -47,13 +47,13 @@ module.exports = {
             const player = conditions.player;
             player.queue.shuffle();
 
-            const embed = new EmbedBuilder().setDescription(`🔀 Shuffled **${conditions.queueLength}** songs in queue!`);
+            const embed = new EmbedBuilder().setDescription(`🔀 Sıradaki **${conditions.queueLength}** şarkı karıştırıldı!`);
             return interaction.editReply({ embeds: [embed] })
                 .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
 
         } catch (error) {
             console.error('Shuffle command error:', error);
-            const embed = new EmbedBuilder().setDescription('❌ An error occurred while shuffling the queue!');
+            const embed = new EmbedBuilder().setDescription('❌ Bir hata meydana geldi!');
             return interaction.editReply({ embeds: [embed] })
                 .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
         }

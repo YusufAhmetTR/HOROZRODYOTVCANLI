@@ -25,7 +25,7 @@ module.exports = {
 
         if (!config.bot.ownerIds.includes(interaction.user.id)) {
             return interaction.reply({
-                content: '❌ Only bot owners can use this command!',
+                content: '❌ Sadece bot sahibi bu komudu kullanabilir!',
                 ephemeral: true
             });
         }

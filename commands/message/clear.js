@@ -7,7 +7,7 @@ const COMMAND_SECURITY_TOKEN = shiva.SECURITY_TOKEN;
 module.exports = {
     name: 'clear',
     aliases: ['empty', 'clean', 'clearqueue'],
-    description: 'Clear all songs from queue',
+    description: 'Sırayı temizler',
     securityToken: COMMAND_SECURITY_TOKEN,
 
     async execute(message, args, client) {
@@ -36,13 +36,13 @@ module.exports = {
             );
 
             if (!conditions.hasActivePlayer || conditions.queueLength === 0) {
-                const embed = new EmbedBuilder().setDescription('❌ Queue is empty!');
+                const embed = new EmbedBuilder().setDescription('❌ Sıra zaten boş!');
                 return message.reply({ embeds: [embed] })
                     .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
             }
 
             if (!conditions.sameVoiceChannel) {
-                const embed = new EmbedBuilder().setDescription('❌ You need to be in the same voice channel as the bot!');
+                const embed = new EmbedBuilder().setDescription('❌ Bot ile aynı kanalda olman gerekiyor!');
                 return message.reply({ embeds: [embed] })
                     .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
             }
@@ -51,13 +51,13 @@ module.exports = {
             const clearedCount = player.queue.size;
             player.queue.clear();
 
-            const embed = new EmbedBuilder().setDescription(`🗑️ Cleared **${clearedCount}** songs from queue!`);
+            const embed = new EmbedBuilder().setDescription(`🗑️ **${clearedCount}** tane şarkı sıradan silindi!`);
             return message.reply({ embeds: [embed] })
                 .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
 
         } catch (error) {
             console.error('Clear command error:', error);
-            const embed = new EmbedBuilder().setDescription('❌ An error occurred while clearing queue!');
+            const embed = new EmbedBuilder().setDescription('❌ Bir hata meydana geldi!');
             return message.reply({ embeds: [embed] })
                 .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
         }

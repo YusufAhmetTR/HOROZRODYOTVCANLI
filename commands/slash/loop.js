@@ -6,7 +6,7 @@ const COMMAND_SECURITY_TOKEN = shiva.SECURITY_TOKEN;
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('loop')
-        .setDescription('Set loop mode')
+        .setDescription('Tekrar modunu değiştirir')
         .addStringOption(option =>
             option.setName('mode')
                 .setDescription('Loop mode')
@@ -43,13 +43,13 @@ module.exports = {
             );
 
             if (!conditions.hasActivePlayer) {
-                const embed = new EmbedBuilder().setDescription('❌ No music is currently playing!');
+                const embed = new EmbedBuilder().setDescription('❌ Şu anda aktif şarkı bulunmuyor!');
                 return interaction.editReply({ embeds: [embed] })
                     .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
             }
 
             if (!conditions.sameVoiceChannel) {
-                const embed = new EmbedBuilder().setDescription('❌ You need to be in the same voice channel as the bot!');
+                const embed = new EmbedBuilder().setDescription('❌ Bot ile aynı kanalda bulunman gerekiyor!');
                 return interaction.editReply({ embeds: [embed] })
                     .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
             }
@@ -62,13 +62,13 @@ module.exports = {
             const modeEmojis = { none: '➡️', track: '🔂', queue: '🔁' };
             const modeNames = { none: 'Off', track: 'Track', queue: 'Queue' };
 
-            const embed = new EmbedBuilder().setDescription(`${modeEmojis[mode]} Loop mode set to: **${modeNames[mode]}**`);
+            const embed = new EmbedBuilder().setDescription(`${modeEmojis[mode]} Tekrarlama modu şu olarak seçildi: **${modeNames[mode]}**`);
             return interaction.editReply({ embeds: [embed] })
                 .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
 
         } catch (error) {
             console.error('Loop command error:', error);
-            const embed = new EmbedBuilder().setDescription('❌ An error occurred while setting loop mode!');
+            const embed = new EmbedBuilder().setDescription('❌ Bir hata meydana geldi!');
             return interaction.editReply({ embeds: [embed] })
                 .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
         }

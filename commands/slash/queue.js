@@ -6,7 +6,7 @@ const COMMAND_SECURITY_TOKEN = shiva.SECURITY_TOKEN;
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('queue')
-        .setDescription('Show the music queue')
+        .setDescription('Sırayı gösterir')
         .addIntegerOption(option =>
             option.setName('page')
                 .setDescription('Queue page number')
@@ -39,7 +39,7 @@ module.exports = {
             );
 
             if (!conditions.hasActivePlayer) {
-                const embed = new EmbedBuilder().setDescription('❌ No music is currently playing!');
+                const embed = new EmbedBuilder().setDescription('❌ Şu anda bir şarkı oynatılmıyor!');
                 return interaction.editReply({ embeds: [embed] })
                     .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
             }
@@ -49,7 +49,7 @@ module.exports = {
             const currentTrack = player.current;
 
             if (!currentTrack && queue.size === 0) {
-                const embed = new EmbedBuilder().setDescription('📜 Queue is empty!');
+                const embed = new EmbedBuilder().setDescription('📜 Sıra boş!');
                 return interaction.editReply({ embeds: [embed] })
                     .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
             }
@@ -70,7 +70,7 @@ module.exports = {
             if (queue.size > 0) {
                 const queueTracks = Array.from(queue).slice(startIndex, endIndex);
                 if (queueTracks.length > 0) {
-                    description += `📋 **Up Next (${queue.size} songs)**\n`;
+                    description += `📋 **Sırada (${queue.size} şarkı var.)**\n`;
                     description += queueTracks.map((track, index) => {
                         const position = startIndex + index + 1;
                         const duration = formatDuration(track.info.length);
@@ -79,9 +79,9 @@ module.exports = {
                 }
 
                 if (totalPages > 1) {
-                    description += `\n\nPage ${page}/${totalPages}`;
+                    description += `\n\nSayfa ${page}/${totalPages}`;
                 } else {
-                    description += `\n\nTotal: ${queue.size} songs in queue`;
+                    description += `\n\nToplam: ${queue.size} şarkı bulunuyor.`;
                 }
             }
 
@@ -91,7 +91,7 @@ module.exports = {
 
         } catch (error) {
             console.error('Queue command error:', error);
-            const embed = new EmbedBuilder().setDescription('❌ An error occurred while fetching the queue!');
+            const embed = new EmbedBuilder().setDescription('❌ Bir hata meydana geldi!');
             return interaction.editReply({ embeds: [embed] })
                 .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
         }

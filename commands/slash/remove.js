@@ -6,7 +6,7 @@ const COMMAND_SECURITY_TOKEN = shiva.SECURITY_TOKEN;
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('remove')
-        .setDescription('Remove a song from queue')
+        .setDescription('Sıradan şarkı çıkarır')
         .addIntegerOption(option =>
             option.setName('position')
                 .setDescription('Position in queue (1, 2, 3...)')
@@ -37,14 +37,14 @@ module.exports = {
             );
 
             if (!conditions.hasActivePlayer || conditions.queueLength === 0) {
-                const embed = new EmbedBuilder().setDescription('❌ Queue is empty!');
+                const embed = new EmbedBuilder().setDescription('❌ Sıra boş!');
                 return interaction.editReply({ embeds: [embed] })
                     .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
             }
 
             const position = interaction.options.getInteger('position');
             if (position > conditions.queueLength) {
-                const embed = new EmbedBuilder().setDescription(`❌ Invalid position! Queue has only ${conditions.queueLength} songs.`);
+                const embed = new EmbedBuilder().setDescription(`❌ Geçersiz sayı! Sırada sadece ${conditions.queueLength} tane şarkı var.`);
                 return interaction.editReply({ embeds: [embed] })
                     .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
             }
@@ -52,13 +52,13 @@ module.exports = {
             const player = conditions.player;
             const removedTrack = player.queue.remove(position - 1);
 
-            const embed = new EmbedBuilder().setDescription(`🗑️ Removed: **${removedTrack.info.title}**`);
+            const embed = new EmbedBuilder().setDescription(`🗑️ Kaldırılan: **${removedTrack.info.title}**`);
             return interaction.editReply({ embeds: [embed] })
                 .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
 
         } catch (error) {
             console.error('Remove command error:', error);
-            const embed = new EmbedBuilder().setDescription('❌ An error occurred while removing the song!');
+            const embed = new EmbedBuilder().setDescription('❌ Bir hata meydana geldi!');
             return interaction.editReply({ embeds: [embed] })
                 .then(() => setTimeout(() => interaction.deleteReply().catch(() => {}), 3000));
         }

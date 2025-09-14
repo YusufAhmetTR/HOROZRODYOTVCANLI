@@ -85,11 +85,11 @@ class ConditionChecker {
 
     getErrorMessage(conditions, action = 'play') {
         if (!conditions.userInVoice) {
-            return '❌ You need to be in a voice channel to use music commands!';
+            return '❌ Müzik komutları için bir kanalda bulunman gerekiyor!';
         }
 
         if (!conditions.canJoinVoice) {
-            return '❌ I don\'t have permission to join your voice channel!';
+            return '❌ Bulunduğun sesli kanala girmek için yetkim bulunmuyor!';
         }
 
 
@@ -105,15 +105,15 @@ class ConditionChecker {
                 return null;
             }
 
-            return '❌ I\'m already playing music in a different voice channel!';
+            return '❌ Şu anda başka kanalda şarkı oynatıyorum!';
         }
 
         if (action === 'skip' && !conditions.isPlaying) {
-            return '❌ Nothing is currently playing to skip!';
+            return '❌ Geçilcek bir şarkı bulunmuyor!';
         }
 
         if (action === 'pause' && !conditions.isPlaying) {
-            return '❌ Nothing is currently playing to pause!';
+            return '❌ Durdurulcak bir şarkı bulunmuyor!';
         }
 
         return null;

@@ -27,7 +27,7 @@ module.exports = {
         const position = parseInt(args[0]);
         
         if (!position || position < 1) {
-            const embed = new EmbedBuilder().setDescription('❌ Please provide a valid position number! Example: `!jump 5`');
+            const embed = new EmbedBuilder().setDescription('❌ Lütfen geçerli bir sıra belirt! Örneğin: `!jump 5`');
             return message.reply({ embeds: [embed] })
                 .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
         }
@@ -43,13 +43,13 @@ module.exports = {
             );
 
             if (!conditions.hasActivePlayer || conditions.queueLength === 0) {
-                const embed = new EmbedBuilder().setDescription('❌ Queue is empty!');
+                const embed = new EmbedBuilder().setDescription('❌ Sıra boş!');
                 return message.reply({ embeds: [embed] })
                     .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
             }
 
             if (position > conditions.queueLength) {
-                const embed = new EmbedBuilder().setDescription(`❌ Invalid position! Queue has only ${conditions.queueLength} songs.`);
+                const embed = new EmbedBuilder().setDescription(`❌ Geçersiz sayı! Sırada sadece ${conditions.queueLength} tane şarkı var.`);
                 return message.reply({ embeds: [embed] })
                     .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
             }
@@ -61,13 +61,13 @@ module.exports = {
 
             player.stop();
 
-            const embed = new EmbedBuilder().setDescription(`⏭️ Jumped to position ${position} in queue!`);
+            const embed = new EmbedBuilder().setDescription(`⏭️ ${position}. sıraya atlandı.`);
             return message.reply({ embeds: [embed] })
                 .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
 
         } catch (error) {
             console.error('Jump command error:', error);
-            const embed = new EmbedBuilder().setDescription('❌ An error occurred while jumping in queue!');
+            const embed = new EmbedBuilder().setDescription('❌ Bir hata meydana geldi.');
             return message.reply({ embeds: [embed] })
                 .then(m => setTimeout(() => m.delete().catch(() => {}), 3000));
         }
